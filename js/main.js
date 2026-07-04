@@ -144,7 +144,7 @@ var VX_NL = {
   'form.details': 'Projectdetails',
   'form.details_ph': 'Een paar zinnen over wat je in gedachten hebt.',
   'form.send': 'Verstuur bericht',
-  'form.note': 'Dit opent je e-mailapp met de gegevens klaar om te versturen.',
+  'form.note': 'We reageren binnen één werkdag. Nooit spam.',
   'footer.desc': 'Software op maat voor groeiende bedrijven. Ontworpen, gebouwd en ondersteund in Nederland.',
   'footer.explore': 'Ontdek',
   'footer.getintouch': 'Contact',
@@ -157,6 +157,9 @@ var VX_NL = {
   'js.err_message': 'Voeg wat details over je project toe.',
   'js.fix': 'Vul de gemarkeerde velden in.',
   'js.opening': 'Je e-mailapp wordt geopend… gebeurt er niets, mail ons dan op ',
+  'js.sending': 'Je bericht wordt verzonden…',
+  'js.sent': 'Bedankt! Je bericht is verstuurd — we reageren binnen één werkdag.',
+  'js.send_error': 'Automatisch verzenden lukte niet. We openen je e-mailapp…',
   'js.subject': 'Nieuwe projectaanvraag — ',
   'js.label_name': 'Naam',
   'js.label_email': 'E-mail',
@@ -323,7 +326,7 @@ document.querySelectorAll('.slider-dot').forEach(function (dot) {
   const form = document.getElementById('contact-form');
   if (!form) return;
   const note = document.getElementById('form-note');
-  const EMAIL = 'hello@vindex.software';
+  const EMAIL = 'info@vindexsoft.com';
 
   function fieldEl(input) { return input.closest('.field'); }
 
@@ -343,6 +346,19 @@ document.querySelectorAll('.slider-dot').forEach(function (dot) {
     field.classList.toggle('invalid', !valid);
     ensureError(field).textContent = valid ? '' : message;
     return valid;
+  }
+
+  // FormSubmit.co delivers the submission to EMAIL — no backend required.
+  // The endpoint is derived from EMAIL so it always matches the contact address.
+  const ENDPOINT = 'https://formsubmit.co/ajax/' + EMAIL;
+  const submitBtn = form.querySelector('button[type="submit"]');
+  const submitLabel = submitBtn ? submitBtn.textContent : '';
+
+  function mailtoFallback(subject, body) {
+    window.location.href =
+      'mailto:' + EMAIL +
+      '?subject=' + encodeURIComponent(subject) +
+      '&body=' + encodeURIComponent(body);
   }
 
   form.addEventListener('submit', function (e) {
@@ -371,13 +387,46 @@ document.querySelectorAll('.slider-dot').forEach(function (dot) {
       vxT('js.label_looking', 'Looking for') + ': ' + type.value + '\n\n' +
       message.value + '\n';
 
-    window.location.href =
-      'mailto:' + EMAIL +
-      '?subject=' + encodeURIComponent(subject) +
-      '&body=' + encodeURIComponent(body);
+    const payload = {
+      name: name.value,
+      email: email.value,
+      'Looking for': type.value,
+      message: message.value,
+      _subject: subject,
+      _template: 'table',
+      _captcha: 'false'
+    };
 
-    note.classList.add('ok');
-    note.textContent = vxT('js.opening', 'Opening your email app… if nothing happens, email us at ') + EMAIL;
+    note.classList.remove('ok');
+    note.textContent = vxT('js.sending', 'Sending your message…');
+    if (submitBtn) submitBtn.disabled = true;
+
+    fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    })
+      .then(function (res) {
+        if (!res.ok) throw new Error('Bad response: ' + res.status);
+        return res.json();
+      })
+      .then(function () {
+        form.reset();
+        note.classList.add('ok');
+        note.textContent = vxT('js.sent', 'Thanks! Your message is on its way — we’ll reply within one business day.');
+      })
+      .catch(function () {
+        // Network/endpoint failure — fall back to the user's email app so the message is never lost.
+        note.classList.remove('ok');
+        note.textContent = vxT('js.send_error', 'We couldn’t send that automatically. Opening your email app instead…');
+        mailtoFallback(subject, body);
+      })
+      .finally(function () {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = submitLabel;
+        }
+      });
   });
 
   // Clear error state as the user fixes a field
