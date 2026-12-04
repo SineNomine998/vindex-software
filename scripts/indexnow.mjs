@@ -14,10 +14,17 @@ const key = keyFile.replace('.txt', '');
 const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
 const urlList = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 
-const res = await fetch('https://api.indexnow.org/indexnow', {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/json; charset=utf-8' },
-  body: JSON.stringify({ host: 'vindexsoft.com', key, keyLocation: `https://vindexsoft.com/${keyFile}`, urlList })
-});
+let res;
+try {
+  res = await fetch('https://api.indexnow.org/indexnow', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json; charset=utf-8' },
+    body: JSON.stringify({ host: 'vindexsoft.com', key, keyLocation: `https://vindexsoft.com/${keyFile}`, urlList })
+  });
+} catch (e) {
+  console.error(`IndexNow: could not reach api.indexnow.org (${e.cause?.code || e.message}). Check your internet connection and try again.`);
+  process.exit(1);
+}
+// 200 = accepted, 202 = accepted (key check pending). 403 = key file not reachable on the live site yet.
 console.log(`IndexNow: HTTP ${res.status} for ${urlList.length} URLs`);
 if (res.status >= 300) console.log(await res.text());
