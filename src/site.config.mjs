@@ -5,6 +5,14 @@
 export default {
   siteUrl: 'https://vindexsoft.com',
 
+  /* Search-engine ownership checks. Only needed if you verify with an HTML tag
+     (a DNS record in Cloudflare is the simpler route, see README). Paste just the
+     content="…" value each tool gives you, then run `npm run build`. */
+  verification: {
+    google: null,   // Google Search Console → "HTML tag" → content value
+    bing: null      // Bing Webmaster Tools → "Meta tag" (msvalidate.01) → content value
+  },
+
   org: {
     name: 'Vindex Software',
     alternateName: 'Vindex',
