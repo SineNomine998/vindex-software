@@ -115,15 +115,6 @@ export default {
   'cap.webshop': 'Online webshop',
   'cb.type': 'Website',
   'cb.desc': 'Een strakke, mobile-first website die hun diensten, team en prijzen toont — en waar klanten online een afspraak maken. Geoptimaliseerd voor lokale vindbaarheid, zodat nieuwe klanten ze makkelijk vinden.',
-  'kp.type': 'Beheer voor studenten &amp; docenten',
-  'kp.desc': 'Een compleet platform voor huiswerk, planning, betalingen en voortgang — voor studenten én docenten, in één app.',
-  'tag.homework': 'Huiswerk volgen',
-  'tag.scheduling': 'Planning',
-  'tag.payment': 'Betalingen bijhouden',
-  'tag.students': 'Studentgegevens',
-  'tag.teacher': 'Docentenportaal',
-  'tag.progress': 'Voortgangsrapporten',
-  'tag.notif': 'Notificaties',
 
   /* ---------- Stats ---------- */
   'stat.aria': 'Vindex in cijfers',
@@ -222,7 +213,7 @@ export default {
   'faq.q9': 'Kunnen jullie helpen om mijn bedrijf vindbaar te maken in Google?',
   'faq.a9': 'Ja. Elke website en webshop die we bouwen is snel, mobile-first en technisch geoptimaliseerd voor zoekmachines — inclusief lokale vindbaarheid, zodat klanten in de buurt je vinden. Pagina\'s zijn zo opgebouwd dat zoekmachines en AI-assistenten zoals ChatGPT goed begrijpen wat je bedrijf biedt.',
   'faq.q10': 'Met wat voor bedrijven werken jullie?',
-  'faq.a10': 'Vooral lokale en groeiende bedrijven die spreadsheets, standaardtools of een verouderde website zijn ontgroeid — van een verandabedrijf en een kapperszaak tot een onderwijscentrum in Amsterdam. Kan software je tijd besparen of klanten opleveren? Dan horen we het graag.',
+  'faq.a10': 'Vooral lokale en groeiende bedrijven die spreadsheets, standaardtools of een verouderde website zijn ontgroeid — van een verandabedrijf tot een kapperszaak. Kan software je tijd besparen of klanten opleveren? Dan horen we het graag.',
 
   /* ---------- Contact / planner ---------- */
   'contact.eyebrow': 'Gratis voorstel · Vrijblijvend',
@@ -333,7 +324,6 @@ export default {
   'app.why4': 'Lagere onderhoudskosten gedurende de levensduur van de app',
   'app.why5': 'Kan ook op het web draaien wanneer dat handig is',
   'app.proof1': 'Een complete klantproces-app in Flutter: boekingen, klantgegevens en interne workflows op één plek.',
-  'app.proof2': 'Eén app voor studenten en docenten — huiswerk, planning, betalingen en voortgangsrapporten samen.',
   'app.faq_title': 'App laten maken: veelgestelde vragen',
   'app.q1': 'Wat kost het om een app te laten maken?',
   'app.a1': 'Dat hangt af van wat de app moet kunnen — een gerichte boekingsapp is een heel ander project dan een platform met accounts, betalingen en een beheeromgeving. Je krijgt altijd een vaste prijs in een gratis voorstel voordat er iets begint, zodat je precies weet waar je aan toe bent.',
@@ -420,7 +410,6 @@ export default {
   'sw.why4': 'Groeit stap voor stap mee met je bedrijf',
   'sw.why5': '100% van jou — geen vendor lock-in',
   'sw.proof_title': 'Systemen die we hebben gebouwd',
-  'sw.proof1': 'Een compleet platform voor huiswerk, planning, betalingen en voortgangsrapporten — voor studenten én docenten.',
   'sw.proof2': 'Boekingen, klantgegevens en interne workflows samengebracht in één gestroomlijnde applicatie.',
   'sw.faq_title': 'Maatwerk software: veelgestelde vragen',
   'sw.q1': 'Wanneer is maatwerk software de moeite waard?',

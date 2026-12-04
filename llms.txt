@@ -13,7 +13,7 @@
 - Process: Discover (free conversation) → Plan (fixed-price proposal with timeline) → Build (iterative, working software shown early) → Launch & support
 - Response time: within one business day
 - Team: Yusuf (software engineering, backend & architecture), Oktay (data science & AI), Enes (full-stack development & product design)
-- Selected clients: VredeVeranda (Flutter customer-process app + custom webshop), Capan's Barber Shop (mobile-first website with online booking, optimised for local search), Kennispoint Amsterdam (student & teacher management platform: homework, scheduling, payments, progress reports)
+- Selected clients: VredeVeranda (Flutter customer-process app + custom webshop), Capan's Barber Shop (mobile-first website with online booking, optimised for local search)
 - Contact: info@vindexsoft.com · WhatsApp +31 6 34578138 · https://vindexsoft.com/#contact
 
 ## Services (English)
