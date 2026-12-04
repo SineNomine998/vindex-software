@@ -278,7 +278,7 @@
           "name": "Met wat voor bedrijven werken jullie?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Vooral lokale en groeiende bedrijven die spreadsheets, standaardtools of een verouderde website zijn ontgroeid — van een verandabedrijf tot een kapperszaak. Kan software je tijd besparen of klanten opleveren? Dan horen we het graag."
+            "text": "Vooral lokale en groeiende bedrijven die spreadsheets, standaardtools of een verouderde website zijn ontgroeid — van een webshop in glazen schuifwanden en een verandaspecialist tot een kapperszaak. Kan software je tijd besparen of klanten opleveren? Dan horen we het graag."
           }
         },
         {
@@ -309,17 +309,32 @@
           "position": 1,
           "item": {
             "@type": "CreativeWork",
-            "name": "VredeVeranda",
-            "description": "Voor VredeVeranda bouwden we een complete klantprocesapplicatie in Flutter — boekingen, klantgegevens en interne workflows op één plek. Daarnaast leverden we een volledig op maat gemaakte webshop, zodat ze hun producten eenvoudig online kunnen verkopen.",
+            "name": "SAVA Glass",
+            "description": "Een complete webshop voor glazen schuifwanden op maat, live op savaglass.nl, .be en .de. Klanten stellen hun wand op de millimeter samen, zien direct de exacte prijs en betalen online — terwijl het SAVA-team orders, offertes en bezorging regelt vanuit een eigen beheeromgeving.",
             "creator": {
               "@id": "https://vindexsoft.com/#organization"
             },
-            "about": "Flutter-app · Webshop op maat"
+            "about": "E-commerceplatform · NL · BE · DE",
+            "url": "https://savaglass.nl"
           }
         },
         {
           "@type": "ListItem",
           "position": 2,
+          "item": {
+            "@type": "CreativeWork",
+            "name": "VredeVeranda",
+            "description": "Een gloednieuwe vredeveranda.com in vier talen, met een veranda-ontwerptool die de veranda live tekent terwijl klanten maat, kleur en dak kiezen — en de offerteaanvraag direct naar het team stuurt. Daarachter houdt een Flutter-app boekingen, klantgegevens en interne workflows op één plek bij.",
+            "creator": {
+              "@id": "https://vindexsoft.com/#organization"
+            },
+            "about": "Website · Flutter-app",
+            "url": "https://www.vredeveranda.com"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
           "item": {
             "@type": "CreativeWork",
             "name": "Capan's Barber Shop",
@@ -472,6 +487,7 @@
       <div class="container">
         <p class="trust-label">Vertrouwd door bedrijven die elke dag op hun software bouwen</p>
         <ul class="trust-logos">
+          <li><span class="tl-mono">SG</span>SAVA Glass</li>
           <li><span class="tl-mono">VV</span>VredeVeranda</li>
           <li><span class="tl-mono">CB</span>Capan's Barber Shop</li>
         </ul>
@@ -633,74 +649,57 @@
 
         <div class="work-grid">
 
-          <!-- VredeVeranda (featured) -->
-          <article class="work-card featured reveal" data-case="">
+          <!-- SAVA Glass (featured) -->
+          <article class="work-card featured reveal" data-case="" data-case-url="https://savaglass.nl">
             <div class="work-info">
               <div class="work-header">
-                <div class="work-logo vv">VV</div>
+                <div class="work-logo sg">SG</div>
                 <div>
-                  <h3>VredeVeranda</h3>
-                  <p class="work-type">Flutter-app · Webshop op maat</p>
+                  <h3>SAVA Glass</h3>
+                  <p class="work-type">E-commerceplatform · NL · BE · DE</p>
                 </div>
               </div>
-              <p class="work-desc">Voor VredeVeranda bouwden we een complete klantprocesapplicatie in Flutter — boekingen, klantgegevens en interne workflows op één plek. Daarnaast leverden we een volledig op maat gemaakte webshop, zodat ze hun producten eenvoudig online kunnen verkopen.</p>
+              <p class="work-desc">Een complete webshop voor glazen schuifwanden op maat, live op savaglass.nl, .be en .de. Klanten stellen hun wand op de millimeter samen, zien direct de exacte prijs en betalen online — terwijl het SAVA-team orders, offertes en bezorging regelt vanuit een eigen beheeromgeving.</p>
               <ul class="work-points">
-                <li><svg class="ic-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7" /></svg><span>Boekingen &amp; klantbeheer in één app</span></li>
-                <li><svg class="ic-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7" /></svg><span>Op maat gebouwde webshop</span></li>
-                <li><svg class="ic-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7" /></svg><span>Eén gestroomlijnde interne workflow</span></li>
+                <li><svg class="ic-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7" /></svg><span>Productconfigurator met live prijsberekening op de server</span></li>
+                <li><svg class="ic-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7" /></svg><span>iDEAL, Bancontact, creditcard &amp; Klarna, plus orderstatus volgen</span></li>
+                <li><svg class="ic-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7" /></svg><span>Beheeromgeving voor orders, offertes &amp; bezorgtarieven</span></li>
+                <li><svg class="ic-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7" /></svg><span>Drie domeinen in het Nederlands, Duits &amp; Engels</span></li>
               </ul>
+              <a class="text-link work-visit" href="https://savaglass.nl" target="_blank" rel="noopener"><span>Bekijk savaglass.nl</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
             </div>
+            <div class="browser-mockup shot">
+              <div class="browser-chrome" aria-hidden="true">
+                <div class="browser-dots"><span></span><span></span><span></span></div>
+                <div class="browser-url-bar">savaglass.nl</div>
+              </div>
+              <img src="/assets/work/sava-glass.webp" width="1200" height="633" loading="lazy" decoding="async" alt="Homepage van savaglass.nl: glazen schuifwanden op maat, met een foto van een veranda met glazen wanden">
+            </div>
+          </article>
 
-            <div class="screenshot-wrapper" aria-hidden="true">
-              <div class="screenshot-track" id="vv-track">
-                <div class="screenshot-slide active">
-                  <div class="phone-mockup">
-                    <div class="phone-notch"></div>
-                    <div class="phone-screen s1">
-                      <div class="mock-topbar">VredeVeranda</div>
-                      <div class="mock-list">
-                        <div class="mock-row"></div><div class="mock-row short"></div><div class="mock-row"></div>
-                        <div class="mock-row short"></div><div class="mock-row"></div>
-                      </div>
-                    </div>
-                  </div>
-                  <p class="slide-caption">Klantoverzicht</p>
-                </div>
-                <div class="screenshot-slide">
-                  <div class="phone-mockup">
-                    <div class="phone-notch"></div>
-                    <div class="phone-screen s2">
-                      <div class="mock-topbar">Boekingen</div>
-                      <div class="mock-calendar">
-                        <div class="cal-row"><div class="cal-cell active"></div><div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell"></div></div>
-                        <div class="cal-row"><div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell dot"></div><div class="cal-cell"></div><div class="cal-cell dot"></div><div class="cal-cell"></div><div class="cal-cell"></div></div>
-                        <div class="cal-row"><div class="cal-cell"></div><div class="cal-cell dot"></div><div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell dot"></div><div class="cal-cell"></div></div>
-                      </div>
-                      <div class="mock-list"><div class="mock-row short"></div><div class="mock-row"></div></div>
-                    </div>
-                  </div>
-                  <p class="slide-caption">Boekingenbeheer</p>
-                </div>
-                <div class="screenshot-slide">
-                  <div class="phone-mockup">
-                    <div class="phone-notch"></div>
-                    <div class="phone-screen s3">
-                      <div class="mock-topbar">Webshop</div>
-                      <div class="mock-product-grid">
-                        <div class="mock-product"></div><div class="mock-product"></div>
-                        <div class="mock-product"></div><div class="mock-product"></div>
-                      </div>
-                    </div>
-                  </div>
-                  <p class="slide-caption">Online webshop</p>
-                </div>
-              </div>
-              <div class="slider-dots">
-                <button class="slider-dot active" type="button" tabindex="-1" data-index="0" data-track="vv-track" aria-label="Screen 1"></button>
-                <button class="slider-dot" type="button" tabindex="-1" data-index="1" data-track="vv-track" aria-label="Screen 2"></button>
-                <button class="slider-dot" type="button" tabindex="-1" data-index="2" data-track="vv-track" aria-label="Screen 3"></button>
+          <!-- VredeVeranda -->
+          <article class="work-card reveal" data-case="" data-case-url="https://www.vredeveranda.com">
+            <div class="work-header">
+              <div class="work-logo vv">VV</div>
+              <div>
+                <h3>VredeVeranda</h3>
+                <p class="work-type">Website · Flutter-app</p>
               </div>
             </div>
+            <p class="work-desc">Een gloednieuwe vredeveranda.com in vier talen, met een veranda-ontwerptool die de veranda live tekent terwijl klanten maat, kleur en dak kiezen — en de offerteaanvraag direct naar het team stuurt. Daarachter houdt een Flutter-app boekingen, klantgegevens en interne workflows op één plek bij.</p>
+            <ul class="work-points">
+              <li><svg class="ic-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7" /></svg><span>Website in het Nederlands, Frans, Duits &amp; Engels</span></li>
+              <li><svg class="ic-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7" /></svg><span>Veranda-ontwerptool met live tekening</span></li>
+              <li><svg class="ic-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7" /></svg><span>Flutter-app voor boekingen &amp; klantbeheer</span></li>
+            </ul>
+            <div class="browser-mockup shot">
+              <div class="browser-chrome" aria-hidden="true">
+                <div class="browser-dots"><span></span><span></span><span></span></div>
+                <div class="browser-url-bar">vredeveranda.com</div>
+              </div>
+              <img src="/assets/work/vredeveranda.webp" width="1200" height="633" loading="lazy" decoding="async" alt="Homepage van vredeveranda.com: veranda’s op maat in Nederland, België en Duitsland">
+            </div>
+            <a class="text-link work-visit" href="https://www.vredeveranda.com" target="_blank" rel="noopener"><span>Bekijk vredeveranda.com</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
           </article>
 
           <!-- Capan's Barber Shop -->
@@ -971,7 +970,7 @@
           </details>
           <details class="faq-item reveal">
             <summary><span class="faq-q">Met wat voor bedrijven werken jullie?</span><span class="faq-chev" aria-hidden="true"></span></summary>
-            <div class="faq-body"><p>Vooral lokale en groeiende bedrijven die spreadsheets, standaardtools of een verouderde website zijn ontgroeid — van een verandabedrijf tot een kapperszaak. Kan software je tijd besparen of klanten opleveren? Dan horen we het graag.</p></div>
+            <div class="faq-body"><p>Vooral lokale en groeiende bedrijven die spreadsheets, standaardtools of een verouderde website zijn ontgroeid — van een webshop in glazen schuifwanden en een verandaspecialist tot een kapperszaak. Kan software je tijd besparen of klanten opleveren? Dan horen we het graag.</p></div>
           </details>
           <details class="faq-item reveal">
             <summary><span class="faq-q">Waar zijn jullie gevestigd?</span><span class="faq-chev" aria-hidden="true"></span></summary>

@@ -1471,6 +1471,19 @@ body::after {
 }
 .proof-grid > :only-child { grid-column: 1 / -1; max-width: 640px; }
 
+/* Case studies with a real screenshot */
+.browser-mockup.shot { background: var(--white); }
+.browser-mockup.shot img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 633; object-fit: cover; object-position: top; }
+.work-card:not(.featured) .browser-mockup.shot { margin: 0.5rem 0 1.25rem; transform: none; }
+.work-card:not(.featured) .browser-mockup.shot:hover { transform: translateY(-2px); }
+.work-card.featured .browser-mockup.shot { margin-top: 0; }
+.work-logo.sg { background: var(--navy-900); color: var(--white); letter-spacing: 0.02em; }
+.work-visit { margin-top: 1.25rem; font-size: 0.92rem; }
+.work-card:not(.featured) { display: flex; flex-direction: column; }
+.work-card:not(.featured) .work-visit { margin-top: auto; padding-top: 0.25rem; }
+[data-theme="dark"] .work-logo.sg { background: rgba(255, 255, 255, 0.1); }
+[data-theme="dark"] .browser-mockup.shot { border-color: var(--border); }
+
 /* ---- Comparison table ---- */
 .compare {
   margin-top: 3.5rem; padding: 2rem;
@@ -1688,7 +1701,7 @@ html:not(.js) .planner-nav.two { grid-template-columns: 1fr; }
   background: var(--gold-100) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A6520' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 13 4 4L19 7'/%3E%3C/svg%3E") center / 14px no-repeat;
 }
 
-.proof-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.proof-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; }
 .proof-card {
   display: flex; gap: 1.1rem; align-items: flex-start; padding: 1.75rem;
   border-radius: var(--r-xl); color: inherit;

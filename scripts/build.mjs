@@ -222,7 +222,8 @@ function buildGraph(doc, page, lang) {
     name: norm(el.querySelector('h3')?.textContent),
     description: norm(el.querySelector('.work-desc')?.textContent),
     creator: { '@id': SITE + '/#organization' },
-    about: norm(el.querySelector('.work-type')?.textContent)
+    about: norm(el.querySelector('.work-type')?.textContent),
+    ...(el.getAttribute('data-case-url') ? { url: el.getAttribute('data-case-url') } : {})
   }));
   if (works.length) {
     graph.push({
