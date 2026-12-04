@@ -46,3 +46,16 @@ npm run dev        # build and serve on http://localhost:3000
 The project planner posts to [FormSubmit](https://formsubmit.co) (`info@vindexsoft.com`), falls back to
 the visitor's email app on failure, and still works without JavaScript. On success it emits a
 `generate_lead` event to any installed analytics (Cloudflare Zaraz, GA4, Plausible or GTM `dataLayer`).
+
+## Google Search Console & Bing Webmaster Tools
+
+1. Deploy (merge to `main`) — the search engines only see what is live.
+2. **Google Search Console** → add a **Domain** property `vindexsoft.com` → copy the TXT record → add it in
+   Cloudflare DNS → Verify. (Or use the "HTML tag" method: paste the code in `verification.google`
+   in `src/site.config.mjs`, `npm run build`, deploy.)
+3. Search Console → **Sitemaps** → submit `sitemap.xml`. Then **URL inspection** → "Request indexing" for
+   `/`, `/nl/` and the four service pages (EN + NL).
+4. **Bing Webmaster Tools** → "Import from Google Search Console" (verifies and imports the sitemap in one go),
+   or add the site and submit `https://vindexsoft.com/sitemap.xml`.
+5. After every deploy: `npm run indexnow` (instant re-crawl on Bing, which also feeds ChatGPT search & Copilot).
+   Optional: Cloudflare → Caching → Configuration → **Crawler Hints** on, to send IndexNow pings automatically.

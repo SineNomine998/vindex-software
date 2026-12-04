@@ -248,6 +248,9 @@ function injectHead(doc, page, lang) {
   if (lang === 'en' && page.nl) html.setAttribute('data-alt-nl', page.nl);
 
   const tags = [];
+  const v = config.verification || {};
+  if (v.google) tags.push(`<meta name="google-site-verification" content="${esc(v.google)}" />`);
+  if (v.bing) tags.push(`<meta name="msvalidate.01" content="${esc(v.bing)}" />`);
   if (page.noindex) {
     const r = head.querySelector('meta[name="robots"]');
     if (r) r.setAttribute('content', 'noindex, follow');
@@ -330,19 +333,27 @@ function buildPage(page, lang) {
 }
 
 /* ---------- sitemap (keeps lastmod stable for unchanged pages) ---------- */
+function pageImages(file) {
+  const { document } = parseHTML(read(file));
+  return [...document.querySelectorAll('main img[src^="/assets/"]')].map((img) => ({
+    loc: SITE + img.getAttribute('src'),
+    title: img.getAttribute('alt') || ''
+  }));
+}
+
 function previousLastmods() {
   const f = path.join(ROOT, 'sitemap.xml');
   const map = new Map();
   if (!fs.existsSync(f)) return map;
   const xml = read(f);
-  for (const m of xml.matchAll(/<loc>([^<]+)<\/loc>\s*(?:<xhtml:link[^>]*>\s*)*<lastmod>([^<]+)<\/lastmod>/g)) map.set(m[1], m[2]);
+  for (const m of xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>[\s\S]*?<lastmod>([^<]+)<\/lastmod>/g)) map.set(m[1], m[2]);
   return map;
 }
 
 function writeSitemap() {
   const today = new Date().toISOString().slice(0, 10);
   const prev = previousLastmods();
-  const body = sitemapEntries.map(({ page, lang, changed }) => {
+  const body = sitemapEntries.map(({ page, lang, changed, images = [] }) => {
     const loc = abs(page[lang]);
     const lastmod = changed || !prev.has(loc) ? today : prev.get(loc);
     const alts = page.nl ? [
@@ -350,9 +361,11 @@ function writeSitemap() {
       `    <xhtml:link rel="alternate" hreflang="nl" href="${abs(page.nl)}" />`,
       `    <xhtml:link rel="alternate" hreflang="x-default" href="${abs(page.en)}" />`
     ].join('\n') + '\n' : '';
-    return `  <url>\n    <loc>${loc}</loc>\n${alts}    <lastmod>${lastmod}</lastmod>\n    <priority>${page.priority ?? 0.5}</priority>\n  </url>`;
+    const imgs = images.map((im) => `    <image:image>\n      <image:loc>${im.loc}</image:loc>\n    </image:image>\n`).join('');
+    return `  <url>\n    <loc>${loc}</loc>\n${alts}${imgs}    <lastmod>${lastmod}</lastmod>\n    <priority>${page.priority ?? 0.5}</priority>\n  </url>`;
   }).join('\n');
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${body}\n</urlset>\n`;
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${body}\n</urlset>\n`;
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), xml);
 }
 
@@ -363,7 +376,7 @@ for (const page of config.pages) {
     if (!page[lang]) continue;
     const { file, changed } = buildPage(page, lang);
     if (changed) changedCount++;
-    if (!page.noindex) sitemapEntries.push({ page, lang, changed });
+    if (!page.noindex) sitemapEntries.push({ page, lang, changed, images: pageImages(file) });
     console.log(`${changed ? '✎' : '·'} ${path.relative(ROOT, file)}`);
   }
 }
