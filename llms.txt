@@ -1,0 +1,37 @@
+# Vindex Software
+
+> Vindex Software is a custom software studio based in the Netherlands. We design and build mobile apps (iOS & Android, in Flutter), websites, webshops, custom management systems, and AI-powered automation for local and growing businesses (SMEs). Every project has a fixed price agreed up front, clients talk directly to the developers who build their software, and clients own 100% of the code and data. We work in Dutch and English and reply to every enquiry within one business day.
+
+## Key facts
+
+- Company: Vindex Software (vindexsoft.com)
+- Location: the Netherlands; works with clients in person where practical and online
+- Languages: Dutch and English
+- Services: mobile app development (iOS & Android, Flutter), website & webshop development (including local SEO and online booking), custom business software / management systems (planning, CRM, invoicing, portals, stock), AI & process automation (workflow automation, tool integrations, dashboards, AI assistants, forecasting)
+- Pricing model: fixed price per project, agreed in a free proposal before work starts; no hidden fees; one-off delivery or an ongoing plan with support, updates and hosting
+- Ownership: clients own 100% of the software, source code and data — no lock-in
+- Process: Discover (free conversation) → Plan (fixed-price proposal with timeline) → Build (iterative, working software shown early) → Launch & support
+- Response time: within one business day
+- Team: Yusuf (software engineering, backend & architecture), Oktay (data science & AI), Enes (full-stack development & product design)
+- Selected clients: SAVA Glass (savaglass.nl / .be / .de — full e-commerce platform for made-to-measure glass sliding walls: configurator with live pricing, iDEAL/Bancontact/card/Klarna payments, order tracking, admin panel for orders, quotes and delivery tariffs; Dutch, German and English), VredeVeranda (vredeveranda.com — new website in Dutch, French, German and English with a veranda design tool and quote requests, plus a Flutter app for bookings and customer management), Capan's Barber Shop (mobile-first website with online booking, optimised for local search)
+- Contact: info@vindexsoft.com · WhatsApp +31 6 34578138 · https://vindexsoft.com/#contact
+
+## Services (English)
+
+- [Mobile app development](https://vindexsoft.com/services/mobile-app-development/): custom iOS and Android apps from one Flutter codebase — booking, ordering, customer and internal apps.
+- [Website & webshop development](https://vindexsoft.com/services/website-webshop-development/): fast, mobile-first websites and webshops built to rank on Google and convert visitors.
+- [Custom business software](https://vindexsoft.com/services/custom-software-development/): management systems for planning, customers, payments, stock and internal workflows.
+- [AI & process automation](https://vindexsoft.com/services/ai-automation/): practical automation, integrations, dashboards and AI assistants for small businesses.
+
+## Diensten (Nederlands)
+
+- [App laten maken](https://vindexsoft.com/nl/diensten/app-laten-maken/): iOS- en Android-apps op maat in Flutter.
+- [Website of webshop laten maken](https://vindexsoft.com/nl/diensten/website-webshop-laten-maken/): snelle, vindbare websites en webshops.
+- [Maatwerk software](https://vindexsoft.com/nl/diensten/maatwerk-software/): beheersystemen voor planning, klanten, betalingen en processen.
+- [AI & procesautomatisering](https://vindexsoft.com/nl/diensten/ai-automatisering/): praktische AI en automatisering voor het mkb.
+
+## More
+
+- [Home (English)](https://vindexsoft.com/): overview, case studies, process, team and FAQ
+- [Home (Nederlands)](https://vindexsoft.com/nl/): overzicht in het Nederlands
+- [Privacy statement](https://vindexsoft.com/privacy/)

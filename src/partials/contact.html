@@ -1,0 +1,165 @@
+<!-- ─────────────────────────  Contact / project planner  ───────────────────────── -->
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="contact-aurora" aria-hidden="true"></div>
+      <div class="container contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow eyebrow-on-dark"><span class="eyebrow-dot"></span><span data-i18n="contact.eyebrow">Free proposal · No obligation</span></p>
+          <h2 id="contact-title" data-i18n="contact.title">Ready to build something?</h2>
+          <p class="contact-lead" data-i18n="contact.lead">Tell us about your project — no commitment, just a conversation. We reply within one business day.</p>
+
+          <ol class="next-steps">
+            <li>
+              <span class="ns-num">1</span>
+              <div><strong data-i18n="next.s1t">Tell us what you need</strong><span data-i18n="next.s1d">Takes about two minutes — rough ideas are welcome.</span></div>
+            </li>
+            <li>
+              <span class="ns-num">2</span>
+              <div><strong data-i18n="next.s2t">We reply within one business day</strong><span data-i18n="next.s2d">A developer reads it — not a sales bot.</span></div>
+            </li>
+            <li>
+              <span class="ns-num">3</span>
+              <div><strong data-i18n="next.s3t">You get a free, fixed-price proposal</strong><span data-i18n="next.s3d">Clear scope, timeline and cost before anything starts.</span></div>
+            </li>
+          </ol>
+
+          <ul class="contact-points">
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="ic-line"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
+              <a href="mailto:info@vindexsoft.com">info@vindexsoft.com</a>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="ic-line"><path d="M21 11.5a8.4 8.4 0 0 1-12.5 7.4L3 20.5l1.6-5.3A8.4 8.4 0 1 1 21 11.5Z" /></svg>
+              <a href="https://wa.me/31634578138" class="wa-link" target="_blank" rel="noopener" data-i18n="contact.whatsapp">Prefer to chat? Message us on WhatsApp</a>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="ic-line"><circle cx="12" cy="10" r="3" /><path d="M12 2a8 8 0 0 0-8 8c0 5 8 12 8 12s8-7 8-12a8 8 0 0 0-8-8Z" /></svg>
+              <span data-i18n="contact.based">Based in the Netherlands · Working in Dutch &amp; English</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="planner-wrap">
+          <!-- Works without JavaScript too: the form then posts straight to FormSubmit -->
+          <form class="contact-form planner" id="contact-form" action="https://formsubmit.co/info@vindexsoft.com" method="POST" novalidate>
+            <input type="hidden" name="_subject" value="New project enquiry — vindexsoft.com" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_captcha" value="false" />
+            <div class="hp" aria-hidden="true">
+              <label for="cf-honey">Leave this field empty</label>
+              <input type="text" id="cf-honey" name="_honey" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="planner-head">
+              <p class="planner-step-label" id="planner-step-label" aria-live="polite"><span data-i18n="form.step">Step</span> <span id="planner-step-num">1</span>/3</p>
+              <div class="planner-progress" aria-hidden="true"><span id="planner-bar"></span></div>
+            </div>
+
+            <!-- Step 1 -->
+            <fieldset class="planner-step is-active" data-step="1">
+              <legend data-i18n="form.help">What can we help with?</legend>
+              <div class="choice-grid">
+                <label class="choice">
+                  <input type="radio" name="type" value="Mobile app" data-plan="app" required />
+                  <span class="choice-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" /><path d="M11 18h2" /></svg></span>
+                  <span class="choice-txt" data-i18n="form.opt1">Mobile app</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="type" value="Website or webshop" data-plan="web" />
+                  <span class="choice-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2" /><path d="M8 21h8M12 18v3" /></svg></span>
+                  <span class="choice-txt" data-i18n="form.opt2">Website or webshop</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="type" value="Management system" data-plan="software" />
+                  <span class="choice-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2" /><rect x="9" y="2.5" width="6" height="4" rx="1" /><path d="M9 12h6M9 16h4" /></svg></span>
+                  <span class="choice-txt" data-i18n="form.opt3">Management system</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="type" value="AI & automation" data-plan="ai" />
+                  <span class="choice-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5 12 12l9-4.5L12 3Z" /><path d="M3 12l9 4.5L21 12M3 16.5 12 21l9-4.5" /></svg></span>
+                  <span class="choice-txt" data-i18n="form.opt4">AI &amp; automation</span>
+                </label>
+                <label class="choice choice-wide">
+                  <input type="radio" name="type" value="Not sure yet / something else" data-plan="other" />
+                  <span class="choice-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4.5M12 17.5h.01" /></svg></span>
+                  <span class="choice-txt" data-i18n="form.opt5">Not sure yet — help me figure it out</span>
+                </label>
+              </div>
+              <span class="err step-err" data-err-for="type"></span>
+              <div class="planner-nav">
+                <button type="button" class="btn btn-primary btn-lg btn-block" data-next><span data-i18n="form.next">Next</span>
+                  <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
+              </div>
+            </fieldset>
+
+            <!-- Step 2 -->
+            <fieldset class="planner-step" data-step="2">
+              <legend data-i18n="form.step2">Budget &amp; timing <span class="optional">(optional)</span></legend>
+              <p class="field-label" id="lbl-budget" data-i18n="form.budget">Rough budget</p>
+              <div class="chip-group" role="radiogroup" aria-labelledby="lbl-budget">
+                <label class="chip"><input type="radio" name="budget" value="Under €5k" /><span data-i18n="form.b1">Under €5k</span></label>
+                <label class="chip"><input type="radio" name="budget" value="€5k–€15k" /><span>€5k–€15k</span></label>
+                <label class="chip"><input type="radio" name="budget" value="€15k–€40k" /><span>€15k–€40k</span></label>
+                <label class="chip"><input type="radio" name="budget" value="€40k+" /><span>€40k+</span></label>
+                <label class="chip"><input type="radio" name="budget" value="Not sure yet" /><span data-i18n="form.notsure">Not sure yet</span></label>
+              </div>
+              <p class="field-label" id="lbl-timeline" data-i18n="form.timeline">Ideal start</p>
+              <div class="chip-group" role="radiogroup" aria-labelledby="lbl-timeline">
+                <label class="chip"><input type="radio" name="timeline" value="As soon as possible" /><span data-i18n="form.t1">As soon as possible</span></label>
+                <label class="chip"><input type="radio" name="timeline" value="Within 1–3 months" /><span data-i18n="form.t2">Within 1–3 months</span></label>
+                <label class="chip"><input type="radio" name="timeline" value="Later" /><span data-i18n="form.t3">Later this year</span></label>
+                <label class="chip"><input type="radio" name="timeline" value="Just exploring" /><span data-i18n="form.t4">Just exploring</span></label>
+              </div>
+              <p class="field-hint" data-i18n="form.budget_hint">This just helps us suggest the right approach. Every proposal is free and fixed-price.</p>
+              <div class="planner-nav two">
+                <button type="button" class="btn btn-ghost-dark btn-lg" data-prev data-i18n="form.back">Back</button>
+                <button type="button" class="btn btn-primary btn-lg" data-next><span data-i18n="form.next">Next</span>
+                  <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
+              </div>
+            </fieldset>
+
+            <!-- Step 3 -->
+            <fieldset class="planner-step" data-step="3">
+              <legend data-i18n="form.step3">Where can we reach you?</legend>
+              <div class="field-row">
+                <div class="field">
+                  <label for="cf-name" data-i18n="form.name">Name</label>
+                  <input type="text" id="cf-name" name="name" autocomplete="name" required placeholder="Your name" data-i18n-attr="placeholder:form.name_ph" />
+                </div>
+                <div class="field">
+                  <label for="cf-email" data-i18n="form.email">Email</label>
+                  <input type="email" id="cf-email" name="email" autocomplete="email" required placeholder="you@business.com" data-i18n-attr="placeholder:form.email_ph" />
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="cf-company"><span data-i18n="form.company">Company</span> <span class="optional" data-i18n="form.optional">(optional)</span></label>
+                  <input type="text" id="cf-company" name="company" autocomplete="organization" placeholder="Your business" data-i18n-attr="placeholder:form.company_ph" />
+                </div>
+                <div class="field">
+                  <label for="cf-phone"><span data-i18n="form.phone">Phone</span> <span class="optional" data-i18n="form.optional">(optional)</span></label>
+                  <input type="tel" id="cf-phone" name="phone" autocomplete="tel" placeholder="+31 6 …" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="cf-msg" data-i18n="form.details">Project details</label>
+                <textarea id="cf-msg" name="message" rows="4" required placeholder="A sentence or two about what you have in mind." data-i18n-attr="placeholder:form.details_ph"></textarea>
+              </div>
+              <div class="planner-nav two">
+                <button type="button" class="btn btn-ghost-dark btn-lg" data-prev data-i18n="form.back">Back</button>
+                <button type="submit" class="btn btn-primary btn-lg"><span data-i18n="form.send">Send my request</span>
+                  <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
+              </div>
+            </fieldset>
+
+            <p class="form-note" id="form-note" role="status" aria-live="polite"><span data-i18n="form.note">We reply within one business day. No spam, ever.</span> <a href="/privacy/" data-i18n="form.privacy">Privacy</a></p>
+          </form>
+
+          <div class="planner-success" id="planner-success" tabindex="-1" hidden>
+            <div class="success-check" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" /><path d="m15 27 7 7 15-15" /></svg></div>
+            <h3 data-i18n="success.title">Thanks — your request is in!</h3>
+            <p data-i18n="success.text">We'll read it carefully and reply within one business day, usually sooner. Keep an eye on your inbox (and spam folder, just in case).</p>
+            <a class="btn btn-ghost-dark" href="https://wa.me/31634578138" target="_blank" rel="noopener" data-i18n="success.wa">Need it faster? WhatsApp us</a>
+          </div>
+        </div>
+      </div>
+    </section>

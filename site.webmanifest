@@ -1,0 +1,13 @@
+{
+  "name": "Vindex Software",
+  "short_name": "Vindex",
+  "description": "Custom mobile apps, websites, webshops, management systems and AI automation for growing businesses in the Netherlands.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0F172A",
+  "icons": [
+    { "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
