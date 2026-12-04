@@ -38,7 +38,7 @@ npm run dev        # build and serve on http://localhost:3000
 
 - `robots.txt` – open to search engines and AI assistants (ChatGPT, Claude, Perplexity, Gemini …)
 - `llms.txt` – plain-language company summary for AI assistants. **Update it when services or facts change.**
-- `<key>.txt` + `npm run indexnow` – instantly notify Bing (which powers ChatGPT search & Copilot) after a deploy
+- `<key>.txt` + `scripts/indexnow.mjs` – notifies Bing (which powers ChatGPT search & Copilot) of changed pages; runs automatically after each Cloudflare deploy
 - `_headers` – security & caching headers; `.assetsignore` – keeps `src/`, `scripts/` etc. from being served
 
 ## Contact form
@@ -57,5 +57,7 @@ the visitor's email app on failure, and still works without JavaScript. On succe
    `/`, `/nl/` and the four service pages (EN + NL).
 4. **Bing Webmaster Tools** → "Import from Google Search Console" (verifies and imports the sitemap in one go),
    or add the site and submit `https://vindexsoft.com/sitemap.xml`.
-5. After every deploy: `npm run indexnow` (instant re-crawl on Bing, which also feeds ChatGPT search & Copilot).
-   Optional: Cloudflare → Caching → Configuration → **Crawler Hints** on, to send IndexNow pings automatically.
+5. IndexNow runs automatically after every deploy (Cloudflare deploy command:
+   `npx wrangler deploy && node scripts/indexnow.mjs`). It pings only the pages changed in the last commit,
+   never fails the deploy, and needs no `npm install`. To ping every page once (e.g. right after launch):
+   `node scripts/indexnow.mjs --all`.
