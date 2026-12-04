@@ -1,0 +1,14 @@
+# Files that exist in the repo but should never be served by Cloudflare
+.git
+.github
+.claude
+node_modules
+src
+scripts
+package.json
+package-lock.json
+README.md
+wrangler.jsonc
+.hintrc
+.gitignore
+.assetsignore
