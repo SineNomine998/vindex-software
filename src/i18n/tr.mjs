@@ -38,6 +38,10 @@ export default {
   'wa.label': 'WhatsApp\'tan bize yazın',
   'wa.tip': 'Sorunuz mu var? Yazın',
   'wa.href': 'https://wa.me/31634578138?text=Merhaba%20Vindex!%20Bir%20proje%20hakk%C4%B1nda%20konu%C5%9Fmak%20istiyorum.',
+  'social.li': 'LinkedIn\'de Vindex Software',
+  'social.wa': 'WhatsApp\'ta Vindex Software',
+  'social.mail': 'Vindex Software\'e e-posta gönderin',
+  'form.honey': 'Bu alanı boş bırakın',
   'totop': 'Başa dön',
   'quick.label': 'Hızlı iletişim',
   'crumb.label': 'Sayfa yolu',
@@ -462,7 +466,7 @@ export default {
   'ai.trust2': 'Verileriniz sizin kalır',
   'ai.fact1': 'Otomasyonlar, entegrasyonlar, paneller ve yapay zeka asistanları',
   'ai.fact2': 'Küçük ve büyüyen işletmeler',
-  'ai.fact3': 'KVKK ve GDPR düşünülerek tasarlanır',
+  'ai.fact3': 'GDPR düşünülerek tasarlanır',
   'ai.what_eyebrow': 'Kullanım alanları',
   'ai.what_title': 'Yapay zeka ve otomasyonun ilk kendini ödediği yerler',
   'ai.f1t': 'İş akışı otomasyonu',
@@ -520,7 +524,7 @@ export default {
           <ul>
             <li><strong>FormSubmit</strong> (formsubmit.co), iletişim formundaki mesajları gelen kutumuza iletir.</li>
             <li><strong>E-posta sağlayıcımız</strong>, aldığımız mesajları saklar.</li>
-            <li><strong>Barındırma sağlayıcımız</strong> (Contabo, AB\'de bulunan ve kendimiz yönettiğimiz bir sunucu) bu siteyi barındırır ve siteyi sunmak ve korumak için sunucu kayıtlarında IP adresi gibi teknik verileri işler. <strong>Cloudflare</strong> yalnızca alan adımızın DNS hizmetini sağlar.</li>
+            <li><strong>Barındırma sağlayıcımız</strong> (Contabo, kendimiz yönettiğimiz bir sunucu) bu siteyi barındırır ve siteyi sunmak ve korumak için sunucu kayıtlarında IP adresi gibi teknik verileri işler. <strong>Cloudflare</strong> yalnızca alan adımızın DNS hizmetini sağlar.</li>
             <li><strong>WhatsApp</strong> (Meta), oradan gönderdiğiniz mesajları kendi gizlilik politikasına göre işler.</li>
           </ul>
           <p>Bu hizmetlerin bazıları verileri Avrupa Ekonomik Alanı dışında işleyebilir; bu durumda AB Standart Sözleşme Maddeleri gibi güvenceler kullanırlar.</p>

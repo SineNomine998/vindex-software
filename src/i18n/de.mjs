@@ -38,6 +38,10 @@ export default {
   'wa.label': 'Chatten Sie mit uns auf WhatsApp',
   'wa.tip': 'Fragen? Schreiben Sie uns',
   'wa.href': 'https://wa.me/31634578138?text=Hallo%20Vindex!%20Ich%20m%C3%B6chte%20gerne%20%C3%BCber%20ein%20Projekt%20sprechen.',
+  'social.li': 'Vindex Software auf LinkedIn',
+  'social.wa': 'Vindex Software auf WhatsApp',
+  'social.mail': 'E-Mail an Vindex Software',
+  'form.honey': 'Dieses Feld leer lassen',
   'totop': 'Nach oben',
   'quick.label': 'Schnellkontakt',
   'crumb.label': 'Brotkrumen',
@@ -186,9 +190,9 @@ export default {
   'compare.r3b': 'Ja, zu Konzernpreisen',
   'compare.r3c': 'Sie passen sich der Software an',
   'compare.r4': 'Eigentum am Code',
-  'compare.r4a': '100 % Ihrer',
+  'compare.r4a': 'Gehört zu 100 % Ihnen',
   'compare.r4b': 'Hängt vom Vertrag ab',
-  'compare.r4c': 'Nie Ihrer',
+  'compare.r4c': 'Gehört nie Ihnen',
   'compare.r5': 'Nach dem Launch',
   'compare.r5a': 'Support zu Ihren Bedingungen',
   'compare.r5b': 'Oft ein bezahlter Wartungsvertrag',
@@ -437,7 +441,7 @@ export default {
   'sw.why2': 'Keine Umwege und kein Kopieren zwischen Tools',
   'sw.why3': 'Genau die Funktionen, die Sie brauchen, und nichts darüber hinaus',
   'sw.why4': 'Wächst Schritt für Schritt mit Ihrem Unternehmen',
-  'sw.why5': '100 % Ihres, ohne Anbieterbindung',
+  'sw.why5': 'Gehört zu 100 % Ihnen, ohne Anbieterbindung',
   'sw.proof_title': 'Systeme, die wir gebaut haben',
   'sw.proof2': 'Buchungen, Kundendaten und interne Abläufe in einer schlanken Anwendung zusammengeführt.',
   'sw.faq_title': 'Individualsoftware: häufige Fragen',
@@ -459,7 +463,7 @@ export default {
   'ai.h1': 'KI und Automatisierung, die Ihnen <span class="grad">wirklich Zeit sparen</span>',
   'ai.lead': 'Vindex Software hilft kleinen und wachsenden Unternehmen, KI und Automatisierung praktisch einzusetzen. Wir automatisieren wiederkehrende Verwaltung, verbinden die Tools, die Sie schon nutzen, und bauen Dashboards und KI-Assistenten, mit denen Sie schneller entscheiden. Kein Hype: nur Lösungen mit klarem Nutzen.',
   'ai.cta2': 'Anwendungen ansehen',
-  'ai.trust2': 'Ihre Daten bleiben Ihre',
+  'ai.trust2': 'Ihre Daten gehören Ihnen',
   'ai.fact1': 'Automatisierungen, Schnittstellen, Dashboards &amp; KI-Assistenten',
   'ai.fact2': 'Kleine &amp; wachsende Unternehmen',
   'ai.fact3': 'Mit Blick auf die DSGVO entworfen',
@@ -482,7 +486,7 @@ export default {
   'ai.why_text': 'Wir konzentrieren uns auf das, was für Ihre Größe und Ihr Budget realistisch ist, und auf Ergebnisse, die Sie messen können:',
   'ai.why1': 'Mit einem Ablauf und einem klaren Nutzen beginnen',
   'ai.why2': 'Funktioniert mit den Tools, die Sie schon nutzen',
-  'ai.why3': 'Ihre Daten bleiben Ihre, Datenschutz eingebaut',
+  'ai.why3': 'Ihre Daten gehören Ihnen, Datenschutz eingebaut',
   'ai.why4': 'Erklärungen in normaler Sprache, ohne Schlagworte',
   'ai.why5': 'Festpreis, wie bei jedem Projekt',
   'ai.proof_eyebrow': 'Mit wem Sie arbeiten',
@@ -494,7 +498,7 @@ export default {
   'ai.q2': 'Was kostet Automatisierung?',
   'ai.a2': 'Eine einzelne Automatisierung ist meist ein viel kleineres Projekt als ein komplettes System. Wie bei allem, was wir tun, bekommen Sie einen Festpreis in einem kostenlosen Angebot, bevor die Arbeit beginnt.',
   'ai.q3': 'Sind meine Daten sicher?',
-  'ai.a3': 'Wir entwerfen jede Lösung mit Blick auf Datenschutz und DSGVO, nutzen nur die nötigen Daten, und die Daten bleiben Ihre. Bevor etwas gebaut wird, erklären wir klar, wo Ihre Daten verarbeitet werden.',
+  'ai.a3': 'Wir entwerfen jede Lösung mit Blick auf Datenschutz und DSGVO, nutzen nur die nötigen Daten, und die Daten gehören weiterhin Ihnen. Bevor etwas gebaut wird, erklären wir klar, wo Ihre Daten verarbeitet werden.',
   'ai.q4': 'Muss ich meine jetzige Software ersetzen?',
   'ai.a4': 'Meistens nicht. Die meisten Automatisierungen verbinden die Tools, die Sie schon nutzen. Sie behalten, was funktioniert, und die manuellen Schritte dazwischen verschwinden.',
 
@@ -520,7 +524,7 @@ export default {
           <ul>
             <li><strong>FormSubmit</strong> (formsubmit.co) leitet Nachrichten aus dem Kontaktformular an unser Postfach weiter.</li>
             <li><strong>Unser E-Mail-Anbieter</strong> speichert die Nachrichten, die wir erhalten.</li>
-            <li><strong>Unser Hosting-Anbieter</strong> (Contabo, ein Server in der EU, den wir selbst verwalten) hostet diese Website und verarbeitet technische Daten wie IP-Adressen in Serverprotokollen, um die Seite auszuliefern und zu schützen. <strong>Cloudflare</strong> stellt nur das DNS unserer Domain bereit.</li>
+            <li><strong>Unser Hosting-Anbieter</strong> (Contabo, ein Server, den wir selbst verwalten) hostet diese Website und verarbeitet technische Daten wie IP-Adressen in Serverprotokollen, um die Seite auszuliefern und zu schützen. <strong>Cloudflare</strong> stellt nur das DNS unserer Domain bereit.</li>
             <li><strong>WhatsApp</strong> (Meta) verarbeitet Nachrichten, die Sie uns dort schicken, nach seiner eigenen Datenschutzrichtlinie.</li>
           </ul>
           <p>Einige dieser Dienste können Daten außerhalb des Europäischen Wirtschaftsraums verarbeiten; in diesem Fall nutzen sie Garantien wie die Standardvertragsklauseln der EU.</p>

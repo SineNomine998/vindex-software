@@ -40,6 +40,10 @@ export default {
   'wa.label': 'Chat met ons via WhatsApp',
   'wa.tip': 'Vragen? Chat met ons',
   'wa.href': 'https://wa.me/31634578138?text=Hoi%20Vindex!%20Ik%20wil%20graag%20over%20een%20project%20praten.',
+  'social.li': 'Vindex Software op LinkedIn',
+  'social.wa': 'Vindex Software op WhatsApp',
+  'social.mail': 'Mail Vindex Software',
+  'form.honey': 'Laat dit veld leeg',
   'totop': 'Terug naar boven',
   'quick.label': 'Snel contact',
   'crumb.label': 'Kruimelpad',
@@ -522,7 +526,7 @@ export default {
           <ul>
             <li><strong>FormSubmit</strong> (formsubmit.co) stuurt berichten uit het contactformulier door naar onze inbox.</li>
             <li><strong>Onze e-mailprovider</strong> bewaart de berichten die we ontvangen.</li>
-            <li><strong>Onze hostingprovider</strong> (Contabo, een server in de EU die we zelf beheren) host deze website en verwerkt technische gegevens zoals IP-adressen in serverlogs om de site te leveren en te beveiligen. <strong>Cloudflare</strong> verzorgt alleen de DNS van ons domein.</li>
+            <li><strong>Onze hostingprovider</strong> (Contabo, een server die we zelf beheren) host deze website en verwerkt technische gegevens zoals IP-adressen in serverlogs om de site te leveren en te beveiligen. <strong>Cloudflare</strong> verzorgt alleen de DNS van ons domein.</li>
             <li><strong>WhatsApp</strong> (Meta) verwerkt berichten die je ons daar stuurt, onder zijn eigen privacybeleid.</li>
           </ul>
           <p>Sommige van deze diensten kunnen gegevens buiten de Europese Economische Ruimte verwerken; in dat geval gebruiken ze waarborgen zoals de modelcontractbepalingen van de EU.</p>

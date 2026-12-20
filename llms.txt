@@ -14,7 +14,7 @@
 - Response time: within one business day
 - Team: Yusuf (software engineering, backend & architecture), Oktay (data science & AI), Enes (full-stack development & product design)
 - Selected clients: SAVA Glass (savaglass.nl / .be / .de, full e-commerce platform for made-to-measure glass sliding walls: configurator with live pricing, iDEAL/Bancontact/card/Klarna payments, order tracking, admin panel for orders, quotes and delivery tariffs; Dutch, German and English), VredeVeranda (vredeveranda.com, new website in Dutch, French, German and English with a veranda design tool and quote requests, plus a Flutter app for bookings and customer management), Capan's Barber Shop (mobile-first website with online booking, optimised for local search)
-- Contact: info@vindexsoft.com · WhatsApp +31 6 34578138 · https://vindexsoft.com/#contact
+- Contact: info@vindexsoft.com · WhatsApp +31 6 34578138 · https://vindexsoft.com/contact/
 
 ## Services (English)
 
@@ -30,8 +30,22 @@
 - [Maatwerk software](https://vindexsoft.com/nl/diensten/maatwerk-software/): beheersystemen voor planning, klanten, betalingen en processen.
 - [AI & procesautomatisering](https://vindexsoft.com/nl/diensten/ai-automatisering/): praktische AI en automatisering voor het mkb.
 
+## Pages
+
+- [Home](https://vindexsoft.com/): overview, services and selected work
+- [Services](https://vindexsoft.com/services/): all four services in one place
+- [Our work](https://vindexsoft.com/work/): case studies (SAVA Glass, VredeVeranda, Capan's Barber Shop)
+- [How we work](https://vindexsoft.com/how-we-work/): process, guarantees, comparison with agencies and off-the-shelf software
+- [Team](https://vindexsoft.com/team/): the developers clients talk to
+- [FAQ](https://vindexsoft.com/faq/): cost, timeline, ownership, iOS/Android, Google visibility, support
+- [Contact](https://vindexsoft.com/contact/): free fixed-price proposal, project planner, email and WhatsApp
+
+## Other languages
+
+- [Nederlands](https://vindexsoft.com/nl/)
+- [Deutsch](https://vindexsoft.com/de/)
+- [Türkçe](https://vindexsoft.com/tr/)
+
 ## More
 
-- [Home (English)](https://vindexsoft.com/): overview, case studies, process, team and FAQ
-- [Home (Nederlands)](https://vindexsoft.com/nl/): overzicht in het Nederlands
 - [Privacy statement](https://vindexsoft.com/privacy/)

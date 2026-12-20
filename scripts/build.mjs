@@ -316,7 +316,7 @@ function injectHead(doc, page, lang) {
 
 /* ---------- build one page in one language ---------- */
 const ASSET_V = Object.fromEntries(['css/style.css', 'js/main.js'].map((p) =>
-  [p, crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, p))).digest('hex').slice(0, 8)]));
+  [p, crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, p), 'utf8').replace(/\r/g, '')).digest('hex').slice(0, 8)]));
 
 function buildPage(page, lang) {
   const raw = resolveIncludes(read(path.join(SRC, 'pages', page.src)));

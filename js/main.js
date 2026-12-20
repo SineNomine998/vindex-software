@@ -439,3 +439,12 @@ document.addEventListener('click', function (e) {
     if (!d.contains(e.target)) d.removeAttribute('open');
   });
 });
+
+/* Old one-page anchors (/#faq, /#team, /#process, /#why) now live on their own pages */
+(function () {
+  var map = { why: 'process', process: 'process', team: 'team', faq: 'faq' };
+  var h = location.hash.slice(1);
+  if (!map[h] || document.getElementById(h)) return;
+  var a = document.querySelector('.nav-links a[data-nav="' + map[h] + '"]');
+  if (a) location.replace(a.href);
+})();
