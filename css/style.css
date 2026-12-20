@@ -1838,3 +1838,6 @@ a.proof-card:hover { transform: translateY(-3px); box-shadow: var(--sh-md); bord
 @media (max-width: 760px) { .tl-logo { height: 30px; } .trust-logos { gap: 1rem 2rem; } }
 .tl-logo.tl-tall { height: 54px; }
 @media (max-width: 760px) { .tl-logo.tl-tall { height: 40px; } }
+/* Hero dashboard: placeholder bars instead of invented numbers */
+.kpi-skel { display: block; height: 0.95rem; width: var(--w, 60%); margin: 0.15rem 0 0.45rem; border-radius: 6px; background: var(--slate-200); }
+[data-theme="dark"] .kpi-skel { background: #e2e8f0; }
