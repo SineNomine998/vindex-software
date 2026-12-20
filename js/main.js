@@ -1,5 +1,5 @@
 /* ============================================================
-   Vindex Software — interactions
+   Vindex Software, interactions
    Pages are pre-rendered per language (see scripts/build.mjs);
    Dutch pages ship a small window.VX_I18N with runtime strings.
    ============================================================ */
@@ -258,7 +258,7 @@ document.querySelectorAll('[data-lang-switch]').forEach(function (a) {
     // Honeypot: bots fill hidden fields. Pretend success, send nothing.
     if (val('_honey')) { done(); return; }
 
-    var subject = vxT('js.subject', 'New project enquiry — ') + type;
+    var subject = vxT('js.subject', 'New project enquiry: ') + type;
     var lines = [
       [vxT('js.label_name', 'Name'), val('name')],
       [vxT('js.label_email', 'Email'), val('email')],
@@ -273,11 +273,11 @@ document.querySelectorAll('[data-lang-switch]').forEach(function (a) {
     var payload = {
       name: val('name'),
       email: val('email'),
-      Company: val('company') || '—',
-      Phone: val('phone') || '—',
+      Company: val('company') || '-',
+      Phone: val('phone') || '-',
       'Looking for': type,
-      Budget: val('budget') || '—',
-      Timeline: val('timeline') || '—',
+      Budget: val('budget') || '-',
+      Timeline: val('timeline') || '-',
       message: val('message'),
       Page: location.pathname,
       Language: lang.toUpperCase(),
@@ -432,3 +432,10 @@ document.addEventListener('click', function (e) {
   }
   window.addEventListener('scroll', maybeShow, { passive: true });
 }());
+
+/* ---- Language menu: close when clicking elsewhere ---- */
+document.addEventListener('click', function (e) {
+  document.querySelectorAll('.lang-menu details[open]').forEach(function (d) {
+    if (!d.contains(e.target)) d.removeAttribute('open');
+  });
+});

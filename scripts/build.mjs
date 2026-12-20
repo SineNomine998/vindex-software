@@ -5,12 +5,11 @@
    Source of truth lives in src/:
      src/pages/**.html     English pages (with data-i18n keys)
      src/partials/*.html   shared blocks, pulled in with <!-- @include name -->
-     src/i18n/nl.mjs       Dutch translations (key → HTML string)
+     src/i18n/<lang>.mjs   translations per language (key → HTML string)
      src/site.config.mjs   routes, organisation facts, services
 
-   For every page this script writes:
-     • the English page   →  /…/index.html
-     • the Dutch page     →  /nl/…/index.html  (real, crawlable HTML)
+   For every page this script writes one real, crawlable HTML file per
+   language (English at /…, the others under /nl/, /de/, /tr/ …)
    and injects canonical/hreflang/Open Graph tags, JSON-LD
    structured data (built from the visible content, so it always
    matches the page), plus sitemap.xml.
@@ -22,15 +21,19 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseHTML } from 'linkedom';
+import crypto from 'node:crypto';
 import config from '../src/site.config.mjs';
-import NL from '../src/i18n/nl.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(ROOT, 'src');
 const SITE = config.siteUrl.replace(/\/$/, '');
-const LANGS = ['en', 'nl'];
+const LANGS = config.langs.map((l) => l.code);
+const LANG = Object.fromEntries(config.langs.map((l) => [l.code, l]));
+const DICT = {};
+for (const l of LANGS) if (l !== 'en') DICT[l] = (await import(`../src/i18n/${l}.mjs`)).default;
 
-const missing = new Set();
+const missing = new Map(); // lang → Set(keys)
+const miss = (lang, key) => { if (!missing.has(lang)) missing.set(lang, new Set()); missing.get(lang).add(key); };
 const sitemapEntries = [];
 
 /* ---------- helpers ---------- */
@@ -49,30 +52,31 @@ function resolveIncludes(html, depth = 0) {
   });
 }
 
-// EN route → NL route (for rewriting internal links on Dutch pages)
-const routeMap = new Map();
-config.pages.forEach((p) => { if (p.nl) routeMap.set(p.en, p.nl); });
+// EN route → route in each language (for rewriting internal links)
+const routeMap = Object.fromEntries(LANGS.map((l) => [l, new Map()]));
+config.pages.forEach((p) => LANGS.forEach((l) => { if (p[l]) routeMap[l].set(p.en, p[l]); }));
 
 function mapHref(href, toLang) {
-  if (toLang !== 'nl' || !href || !href.startsWith('/') || href.startsWith('//')) return href;
+  if (toLang === 'en' || !href || !href.startsWith('/') || href.startsWith('//')) return href;
   const m = href.match(/^([^?#]*)(.*)$/);
   const p = m[1] || '/';
-  return routeMap.has(p) ? routeMap.get(p) + m[2] : href;
+  return routeMap[toLang].has(p) ? routeMap[toLang].get(p) + m[2] : href;
 }
 
 function t(key, enValue, lang) {
   if (lang === 'en') return enValue;
-  if (NL[key] == null) { missing.add(key); return enValue; }
-  return NL[key];
+  if (DICT[lang][key] == null) { miss(lang, key); return enValue; }
+  return DICT[lang][key];
 }
 
 /* ---------- translation pass ---------- */
 function translate(doc, lang) {
+  const D = DICT[lang];
   doc.querySelectorAll('[data-i18n]').forEach((el) => {
     const key = el.getAttribute('data-i18n');
-    if (lang === 'nl') {
-      if (NL[key] == null) missing.add(key);
-      else el.innerHTML = NL[key];
+    if (lang !== 'en') {
+      if (D[key] == null) miss(lang, key);
+      else el.innerHTML = D[key];
     }
     el.removeAttribute('data-i18n');
   });
@@ -80,27 +84,43 @@ function translate(doc, lang) {
     el.getAttribute('data-i18n-attr').split(';').forEach((pair) => {
       const [attr, key] = pair.split(':').map((s) => s.trim());
       if (!attr || !key) return;
-      if (lang === 'nl') {
-        if (NL[key] == null) missing.add(key);
-        else el.setAttribute(attr, NL[key].replace(/<[^>]+>/g, ''));
+      if (lang !== 'en') {
+        if (D[key] == null) miss(lang, key);
+        else el.setAttribute(attr, D[key].replace(/<[^>]+>/g, ''));
       }
     });
     el.removeAttribute('data-i18n-attr');
   });
-  if (lang === 'nl') {
-    doc.querySelectorAll('a[href]').forEach((a) => a.setAttribute('href', mapHref(a.getAttribute('href'), 'nl')));
+  if (lang !== 'en') {
+    doc.querySelectorAll('a[href]').forEach((a) => a.setAttribute('href', mapHref(a.getAttribute('href'), lang)));
   }
 }
 
-/* ---------- language switch links ---------- */
+/* ---------- language menu + links (every language, its own page) ---------- */
 function wireLangSwitch(doc, page, lang) {
-  const other = lang === 'en' ? 'nl' : 'en';
-  const target = page[other] || (other === 'nl' ? '/nl/' : '/');
-  doc.querySelectorAll('[data-lang-switch]').forEach((a) => {
-    a.setAttribute('href', target);
-    a.setAttribute('hreflang', other);
-    a.setAttribute('lang', other);
-    a.setAttribute('data-lang-switch', other);
+  const items = LANGS.map((l) => ({ l, href: page[l] || LANG[l].home }));
+  const link = ({ l, href }, withCode) =>
+    `<a href="${href}" hreflang="${l}" lang="${l}" data-lang-switch="${l}"${l === lang ? ' aria-current="true"' : ''}>${LANG[l].label}${withCode ? ` <span>${l.toUpperCase()}</span>` : ''}</a>`;
+  const label = esc(t('lang.menu', 'Choose language', lang));
+  doc.querySelectorAll('[data-lang-menu]').forEach((el) => {
+    el.innerHTML = `<details><summary class="icon-btn lang-btn" aria-label="${label}" title="${label}">${lang.toUpperCase()}</summary><div class="lang-list">${items.map((i) => link(i, true)).join('')}</div></details>`;
+    el.removeAttribute('data-lang-menu');
+  });
+  doc.querySelectorAll('[data-lang-links]').forEach((el) => {
+    el.innerHTML = items.filter((i) => i.l !== lang).map((i) => link(i, false)).join('');
+    el.removeAttribute('data-lang-links');
+  });
+}
+
+/* ---------- mark the current page in the menus ---------- */
+function markActive(doc, page, lang) {
+  const parent = page.parent && config.pages.find((p) => p.id === page.parent);
+  const targets = [page[lang], parent && parent[lang]].filter(Boolean);
+  doc.querySelectorAll('.nav-links a, .mobile-menu a').forEach((a) => {
+    if (targets.includes(a.getAttribute('href')) && a.getAttribute('href') !== LANG[lang].home) {
+      a.classList.add('active');
+      a.setAttribute('aria-current', 'page');
+    }
   });
 }
 
@@ -110,7 +130,8 @@ function buildGraph(doc, page, lang) {
   const title = norm(doc.querySelector('title')?.textContent);
   const desc = doc.querySelector('meta[name="description"]')?.getAttribute('content') || '';
   const o = config.org;
-  const homeUrl = abs(lang === 'nl' ? '/nl/' : '/');
+  const homeUrl = abs(LANG[lang].home);
+  const W = config.words;
 
   const org = {
     '@type': 'Organization',
@@ -124,7 +145,7 @@ function buildGraph(doc, page, lang) {
     description: o.description[lang],
     slogan: o.slogan[lang],
     areaServed: { '@type': 'Country', name: 'Netherlands' },
-    knowsLanguage: ['nl', 'en'],
+    knowsLanguage: ['nl', 'en', 'tr'],
     knowsAbout: o.knowsAbout,
     sameAs: o.sameAs,
     contactPoint: [{
@@ -132,12 +153,12 @@ function buildGraph(doc, page, lang) {
       email: o.email,
       contactType: 'sales',
       areaServed: 'NL',
-      availableLanguage: ['Dutch', 'English']
+      availableLanguage: ['Dutch', 'English', 'Turkish']
     }],
     employee: o.team.map((m) => ({ '@type': 'Person', name: m.name, jobTitle: m.role[lang] })),
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: lang === 'nl' ? 'Diensten' : 'Services',
+      name: W.services[lang],
       itemListElement: config.pages.filter((p) => p.service).map((p) => ({
         '@type': 'Offer',
         itemOffered: { '@type': 'Service', name: p.name[lang], url: abs(p[lang]) }
@@ -156,7 +177,7 @@ function buildGraph(doc, page, lang) {
     url: SITE + '/',
     name: o.name,
     publisher: { '@id': SITE + '/#organization' },
-    inLanguage: ['en', 'nl']
+    inLanguage: LANGS
   };
 
   const webpage = {
@@ -174,8 +195,9 @@ function buildGraph(doc, page, lang) {
   const graph = [org, website, webpage];
 
   if (page.id !== 'home') {
-    const items = [{ name: lang === 'nl' ? 'Home' : 'Home', item: homeUrl }];
-    if (page.service) items.push({ name: lang === 'nl' ? 'Diensten' : 'Services', item: homeUrl + '#services' });
+    const items = [{ name: 'Home', item: homeUrl }];
+    const parent = page.parent && config.pages.find((p) => p.id === page.parent);
+    if (parent) items.push({ name: parent.name[lang], item: abs(parent[lang]) });
     items.push({ name: page.name[lang], item: url });
     const crumbs = {
       '@type': 'BreadcrumbList',
@@ -196,8 +218,8 @@ function buildGraph(doc, page, lang) {
       url,
       provider: { '@id': SITE + '/#organization' },
       areaServed: { '@type': 'Country', name: 'Netherlands' },
-      audience: { '@type': 'BusinessAudience', audienceType: lang === 'nl' ? 'Mkb, lokale en groeiende bedrijven' : 'Small and medium-sized, local and growing businesses' },
-      availableChannel: { '@type': 'ServiceChannel', serviceUrl: url + '#contact', availableLanguage: ['Dutch', 'English'] }
+      audience: { '@type': 'BusinessAudience', audienceType: W.audience[lang] },
+      availableChannel: { '@type': 'ServiceChannel', serviceUrl: url + '#contact', availableLanguage: ['Dutch', 'English', 'Turkish'] }
     });
   }
 
@@ -229,7 +251,7 @@ function buildGraph(doc, page, lang) {
     graph.push({
       '@type': 'ItemList',
       '@id': url + '#work',
-      name: lang === 'nl' ? 'Geselecteerde projecten' : 'Selected projects',
+      name: W.work[lang],
       itemListElement: works.map((w, i) => ({ '@type': 'ListItem', position: i + 1, item: w }))
     });
   }
@@ -245,7 +267,7 @@ function injectHead(doc, page, lang) {
   const title = norm(doc.querySelector('title')?.textContent);
   const desc = doc.querySelector('meta[name="description"]')?.getAttribute('content') || '';
   html.setAttribute('lang', lang);
-  if (lang === 'en' && page.nl) html.setAttribute('data-alt-nl', page.nl);
+  if (lang === 'en') LANGS.forEach((l) => { if (l !== 'en' && page[l]) html.setAttribute('data-alt-' + l, page[l]); });
 
   const tags = [];
   const v = config.verification || {};
@@ -256,11 +278,8 @@ function injectHead(doc, page, lang) {
     if (r) r.setAttribute('content', 'noindex, follow');
   } else {
     tags.push(`<link rel="canonical" href="${url}" />`);
-    if (page.nl) {
-      tags.push(`<link rel="alternate" hreflang="en" href="${abs(page.en)}" />`);
-      tags.push(`<link rel="alternate" hreflang="nl" href="${abs(page.nl)}" />`);
-      tags.push(`<link rel="alternate" hreflang="x-default" href="${abs(page.en)}" />`);
-    }
+    LANGS.forEach((l) => { if (page[l]) tags.push(`<link rel="alternate" hreflang="${l}" href="${abs(page[l])}" />`); });
+    tags.push(`<link rel="alternate" hreflang="x-default" href="${abs(page.en)}" />`);
   }
   const ogImg = SITE + '/assets/og-image.png';
   tags.push(
@@ -269,8 +288,8 @@ function injectHead(doc, page, lang) {
     `<meta property="og:title" content="${esc(title)}" />`,
     `<meta property="og:description" content="${esc(desc)}" />`,
     `<meta property="og:url" content="${url}" />`,
-    `<meta property="og:locale" content="${lang === 'nl' ? 'nl_NL' : 'en_US'}" />`,
-    `<meta property="og:locale:alternate" content="${lang === 'nl' ? 'en_US' : 'nl_NL'}" />`,
+    `<meta property="og:locale" content="${LANG[lang].locale}" />`,
+    ...LANGS.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alternate" content="${LANG[l].locale}" />`),
     `<meta property="og:image" content="${ogImg}" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
@@ -286,9 +305,9 @@ function injectHead(doc, page, lang) {
   }
   head.insertAdjacentHTML('beforeend', '\n  <!-- SEO: generated by scripts/build.mjs -->\n  ' + tags.join('\n  ') + '\n');
 
-  // Runtime strings for JS (form messages etc.) on Dutch pages
-  if (lang === 'nl') {
-    const js = Object.fromEntries(Object.entries(NL).filter(([k]) => k.startsWith('js.')));
+  // Runtime strings for JS (form messages etc.) on translated pages
+  if (lang !== 'en') {
+    const js = Object.fromEntries(Object.entries(DICT[lang]).filter(([k]) => k.startsWith('js.')));
     const main = doc.querySelector('script[src*="main.js"]');
     const s = `<script>window.VX_I18N=${JSON.stringify(js).replace(/</g, '\\u003c')};</script>\n  `;
     if (main) main.insertAdjacentHTML('beforebegin', s);
@@ -296,11 +315,15 @@ function injectHead(doc, page, lang) {
 }
 
 /* ---------- build one page in one language ---------- */
+const ASSET_V = Object.fromEntries(['css/style.css', 'js/main.js'].map((p) =>
+  [p, crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, p))).digest('hex').slice(0, 8)]));
+
 function buildPage(page, lang) {
   const raw = resolveIncludes(read(path.join(SRC, 'pages', page.src)));
   const { document } = parseHTML(raw);
   translate(document, lang);
   wireLangSwitch(document, page, lang);
+  markActive(document, page, lang);
   document.querySelectorAll('[data-page-only]').forEach((el) => {
     if (!el.getAttribute('data-page-only').split(/\s+/).includes(page.id)) el.remove();
     else el.removeAttribute('data-page-only');
@@ -309,9 +332,10 @@ function buildPage(page, lang) {
     if (el.getAttribute('data-page-hide').split(/\s+/).includes(page.id)) el.remove();
     else el.removeAttribute('data-page-hide');
   });
-  // Pages without their own contact section send "#contact" links to the home page form
+  // Pages without their own contact section send "#contact" links to the contact page
   if (!document.getElementById('contact')) {
-    document.querySelectorAll('a[href="#contact"]').forEach((a) => a.setAttribute('href', lang === 'nl' ? '/nl/#contact' : '/#contact'));
+    const contact = config.pages.find((p) => p.id === 'contact');
+    document.querySelectorAll('a[href="#contact"]').forEach((a) => a.setAttribute('href', contact[lang]));
   }
   injectHead(document, page, lang);
 
@@ -324,6 +348,8 @@ function buildPage(page, lang) {
   let out = document.toString();
   if (!/^<!DOCTYPE/i.test(out)) out = '<!DOCTYPE html>\n' + out;
   out = out.replace(/^<!DOCTYPE html>(?!\n)/i, '<!DOCTYPE html>\n') + (out.endsWith('\n') ? '' : '\n');
+  // Cache-bust CSS/JS: a content hash in the URL, so returning visitors never mix new HTML with old assets
+  out = out.replace(/(["'])\/(css\/style\.css|js\/main\.js)\1/g, (m, q, p) => `${q}/${p}?v=${ASSET_V[p]}${q}`);
 
   const file = outPath(page[lang]);
   const prev = fs.existsSync(file) ? read(file) : null;
@@ -356,11 +382,10 @@ function writeSitemap() {
   const body = sitemapEntries.map(({ page, lang, changed, images = [] }) => {
     const loc = abs(page[lang]);
     const lastmod = changed || !prev.has(loc) ? today : prev.get(loc);
-    const alts = page.nl ? [
-      `    <xhtml:link rel="alternate" hreflang="en" href="${abs(page.en)}" />`,
-      `    <xhtml:link rel="alternate" hreflang="nl" href="${abs(page.nl)}" />`,
+    const alts = [
+      ...LANGS.filter((l) => page[l]).map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${abs(page[l])}" />`),
       `    <xhtml:link rel="alternate" hreflang="x-default" href="${abs(page.en)}" />`
-    ].join('\n') + '\n' : '';
+    ].join('\n') + '\n';
     const imgs = images.map((im) => `    <image:image>\n      <image:loc>${im.loc}</image:loc>\n    </image:image>\n`).join('');
     return `  <url>\n    <loc>${loc}</loc>\n${alts}${imgs}    <lastmod>${lastmod}</lastmod>\n    <priority>${page.priority ?? 0.5}</priority>\n  </url>`;
   }).join('\n');
@@ -382,8 +407,8 @@ for (const page of config.pages) {
 }
 writeSitemap();
 console.log(`\nBuilt ${sitemapEntries.length} indexable pages (${changedCount} changed) + sitemap.xml`);
-if (missing.size) {
-  console.warn(`\n⚠  ${missing.size} Dutch translation key(s) missing in src/i18n/nl.mjs (English used instead):`);
-  [...missing].sort().forEach((k) => console.warn('   - ' + k));
+for (const [lang, keys] of missing) {
+  console.warn(`\n⚠  ${keys.size} translation key(s) missing in src/i18n/${lang}.mjs (English used instead):`);
+  [...keys].sort().forEach((k) => console.warn('   - ' + k));
   process.exitCode = 1;
 }

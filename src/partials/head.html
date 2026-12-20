@@ -1,6 +1,6 @@
 <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <!-- Before paint: theme (no flash), JS flag, and send Dutch browsers to the Dutch page once -->
+  <!-- Before paint: theme (no flash), JS flag, and send NL/DE/TR browsers to their language once -->
   <script>
     (function () {
       var d = document.documentElement;
@@ -11,10 +11,10 @@
         d.setAttribute('data-theme', t);
       } catch (e) {}
       try {
-        var nl = d.getAttribute('data-alt-nl'), s = localStorage.getItem('lang');
-        if (nl && (s === 'nl' || (!s && /^nl\b/i.test(navigator.language || '') && !/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)))) {
-          location.replace(nl + location.search + location.hash);
-        }
+        var s = localStorage.getItem('lang');
+        var want = s || (/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent) ? '' : (navigator.language || '').slice(0, 2).toLowerCase());
+        var alt = want && want !== 'en' && d.getAttribute('data-alt-' + want);
+        if (alt) location.replace(alt + location.search + location.hash);
       } catch (e) {}
     })();
   </script>

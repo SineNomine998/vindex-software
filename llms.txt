@@ -9,16 +9,16 @@
 - Languages: Dutch and English
 - Services: mobile app development (iOS & Android, Flutter), website & webshop development (including local SEO and online booking), custom business software / management systems (planning, CRM, invoicing, portals, stock), AI & process automation (workflow automation, tool integrations, dashboards, AI assistants, forecasting)
 - Pricing model: fixed price per project, agreed in a free proposal before work starts; no hidden fees; one-off delivery or an ongoing plan with support, updates and hosting
-- Ownership: clients own 100% of the software, source code and data — no lock-in
+- Ownership: clients own 100% of the software, source code and data, no lock-in
 - Process: Discover (free conversation) → Plan (fixed-price proposal with timeline) → Build (iterative, working software shown early) → Launch & support
 - Response time: within one business day
 - Team: Yusuf (software engineering, backend & architecture), Oktay (data science & AI), Enes (full-stack development & product design)
-- Selected clients: SAVA Glass (savaglass.nl / .be / .de — full e-commerce platform for made-to-measure glass sliding walls: configurator with live pricing, iDEAL/Bancontact/card/Klarna payments, order tracking, admin panel for orders, quotes and delivery tariffs; Dutch, German and English), VredeVeranda (vredeveranda.com — new website in Dutch, French, German and English with a veranda design tool and quote requests, plus a Flutter app for bookings and customer management), Capan's Barber Shop (mobile-first website with online booking, optimised for local search)
+- Selected clients: SAVA Glass (savaglass.nl / .be / .de, full e-commerce platform for made-to-measure glass sliding walls: configurator with live pricing, iDEAL/Bancontact/card/Klarna payments, order tracking, admin panel for orders, quotes and delivery tariffs; Dutch, German and English), VredeVeranda (vredeveranda.com, new website in Dutch, French, German and English with a veranda design tool and quote requests, plus a Flutter app for bookings and customer management), Capan's Barber Shop (mobile-first website with online booking, optimised for local search)
 - Contact: info@vindexsoft.com · WhatsApp +31 6 34578138 · https://vindexsoft.com/#contact
 
 ## Services (English)
 
-- [Mobile app development](https://vindexsoft.com/services/mobile-app-development/): custom iOS and Android apps from one Flutter codebase — booking, ordering, customer and internal apps.
+- [Mobile app development](https://vindexsoft.com/services/mobile-app-development/): custom iOS and Android apps from one Flutter codebase, booking, ordering, customer and internal apps.
 - [Website & webshop development](https://vindexsoft.com/services/website-webshop-development/): fast, mobile-first websites and webshops built to rank on Google and convert visitors.
 - [Custom business software](https://vindexsoft.com/services/custom-software-development/): management systems for planning, customers, payments, stock and internal workflows.
 - [AI & process automation](https://vindexsoft.com/services/ai-automation/): practical automation, integrations, dashboards and AI assistants for small businesses.
